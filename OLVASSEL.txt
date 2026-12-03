@@ -1,0 +1,30 @@
+Gamer Gunar - folyamatos TikTok LIVE figyelo
+
+1. A GitHub Actions oldalon tiltsd le a regi TikTok LIVE status workflow-t.
+2. A helyi weboldalmappaban CMD: git pull --ff-only origin main
+3. Csomagold ki EZT a kis ZIP-et ugyanabba a mappaba, ahol az index.html van.
+   Ird felul a meglevo azonos nevu fajlokat. A videokhoz/jatekokhoz nem nyul.
+4. CMD ugyanott, soronkent:
+   git rm --ignore-unmatch .github/workflows/tiktok-live.yml
+   git add live_status.py js/live-theme.js sw.js requirements.txt START-LIVE.cmd OLVASSEL.txt
+   git commit -m "Folyamatos Python LIVE figyelo"
+   git push origin main
+5. Inditsd el dupla kattintassal a START-LIVE.cmd fajlt.
+   Elso alkalommal telepiti a TikTokLive csomagot egy helyi virtualis kornyezetbe.
+6. Ha GitHub allapot sikeresen frissitve uzenetet latsz, nezd meg:
+   https://raw.githubusercontent.com/gunarteam/gunarteam.github.io/live-status/live-status.json
+   Weboldal: https://gunarteam.github.io/ (Ctrl+F5).
+
+A figyelo 30 masodpercenkent kerdez le, allapotvaltaskor es legalabb 5 percenkent
+frissiti a kulon live-status agat. Nem irja at a main agat, nincs webkiszolgalo.
+Hibanal visszaveszi a lekerdezesek gyakorisagat. A weboldal 15 mp-enkent ellenoriz,
+de GitHub gyorsitotarazasa miatt tovabbi keses lehet. Elavult allapotnal az utolso
+ismert szint tartja meg, es jelzi a bizonytalansagot. Ha meg nem volt sikeres
+ellenorzes, kek tema jelenik meg ismeretlen allapot felirattal.
+
+A gepnek folyamatosan futnia kell, ne aludjon el. Ha 0-24-ben mukodjon kikapcsolt
+PC mellett is, egy masik folyamatosan bekapcsolt gepen vagy VPS-en futtasd.
+A TikTokLive nem hivatalos API, a TikTok blokkolhatja. Valodi lekerdezesi hibanal
+nem irunk hamis OFFLINE allapotot. Ha GitHub push hibat ir, a korabban mukodo
+GitHub fiokkal a normal git push paranccsal ellenorizd a jogosultsagot.
+Ne futtass tobb peldanyt egyszerre. Ne toltsd fel a .live-venv mappat GitHubra.
