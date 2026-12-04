@@ -1,0 +1,83 @@
+:root { color-scheme: dark; --bg: #12241d; --panel: #20372d; --ink: #fff6e8; --muted: #cbd9ce; --gold: #ffda9d; --mint: #b7e7c7; --line: #f5dfb543; }
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; min-height: 100svh; background: radial-gradient(ellipse at 78% 12%, #345642, transparent 63%), radial-gradient(ellipse at 5% 22%, #462830, transparent 68%), var(--bg); color: var(--ink); font: 1rem/1.45 system-ui, sans-serif; }
+button, a { color: inherit; }
+button { font: 700 .88rem/1.25 system-ui, sans-serif; min-height: 2.6rem; padding: .5rem .85rem; background: var(--panel); border: 1px solid var(--line); border-radius: .4rem; cursor: pointer; }
+button:hover:enabled { border-color: var(--gold); }
+button:disabled { opacity: .53; cursor: default; }
+.primary { color: #fff5eb; border-color: #ef8391; background: #a52e44; }
+.primary:hover:enabled { background: #b1374d; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
+.game { width: min(100% - 2rem, 76rem); margin: 0 auto; padding-bottom: 1rem; }
+.topbar { display: flex; justify-content: space-between; align-items: center; gap: .75rem; min-height: 4.1rem; }
+.brand { display: inline-flex; gap: .55rem; align-items: center; text-decoration: none; font-weight: 850; }
+.brand img { border-radius: .35rem; }
+.top-actions { display: flex; flex-wrap: wrap; gap: .4rem; justify-content: flex-end; }
+.playarea { position: relative; overflow: hidden; border: 1px solid #cfe7d655; border-radius: .7rem; background: var(--bg); box-shadow: 0 2rem 6rem #0005; }
+canvas { width: 100%; aspect-ratio: 8 / 5; height: auto; display: block; }
+.hud { z-index: 1; position: absolute; top: .7rem; left: .7rem; right: .7rem; display: grid; grid-template-columns: 1.4fr .7fr .7fr 1fr .6fr; gap: .5rem; pointer-events: none; }
+.hud > div { background: #0c1a21e8; min-width: 0; padding: .45rem .6rem; border: 1px solid #b6d8d737; border-radius: .42rem; }
+.hud span, .hud label { display: block; color: #b7ccc6; font-size: .73rem; font-weight: 700; }
+.hud strong { display: block; color: var(--ink); line-height: 1.15; font-variant-numeric: tabular-nums; }
+.hud strong.lights { color: var(--mint); }
+.hud strong.health { color: #f7a999; }
+progress { display: block; width: 100%; height: .42rem; margin-top: .4rem; accent-color: var(--mint); }
+.overlay { position: absolute; inset: 0; z-index: 2; display: grid; align-content: center; padding: clamp(1.25rem, 5vw, 4.5rem); background: linear-gradient(90deg, #0b171aed, #0b171aaf 49%, #0b171a46); }
+.overlay[data-mode="menu"], .overlay[data-mode="levels"] { background: linear-gradient(90deg, #10231dec, #17271ab7 44%, #12231b0a 85%), url("../assets/viharjarat-karacsony.webp") 67% 49% / cover; }
+.overlay-body { max-width: 35rem; min-width: 0; }
+.overlay-home { display: none; }
+.overlay h1 { margin: .2rem 0 .55rem; color: #fff3d4; font: 700 clamp(2.4rem, 7.6vw, 6.8rem)/.87 Georgia, serif; letter-spacing: -.06em; text-wrap: balance; }
+.overlay:not([data-mode="menu"]) h1 { font-size: clamp(2rem, 5.3vw, 4.8rem); }
+.overlay-kicker { color: var(--gold); margin: 0; font-size: .87rem; text-transform: uppercase; letter-spacing: .18em; font-weight: 800; }
+.overlay-note { max-width: 32ch; color: #e2e8de; margin: .75rem 0 1.3rem; text-shadow: 0 2px 6px #000; }
+.overlay-buttons, .levels { display: flex; flex-wrap: wrap; gap: .5rem; }
+.overlay-buttons button { min-height: 2.9rem; }
+.levels { margin-top: .7rem; gap: .45rem; }
+.levels button { text-align: left; min-width: min(9.5rem, 100%); }
+.levels button strong, .levels button small { display: block; }
+.levels button small { font-size: .75rem; color: var(--muted); margin-top: .15rem; }
+.result { margin-top: .8rem; font-weight: 750; color: var(--gold); }
+.event { position: absolute; z-index: 1; bottom: .7rem; left: 50%; width: max-content; max-width: calc(100% - 1rem); transform: translateX(-50%); margin: 0; padding: .35rem .7rem; background: #0b1c22ed; border: 1px solid var(--line); border-radius: .4rem; color: #eff8e9; font-size: .83rem; text-align: center; pointer-events: none; }
+.event:empty { padding: 0; border: 0; }
+.controls { color: var(--muted); display: flex; justify-content: space-between; gap: 1rem; font-size: .88rem; }
+.controls p, .controls strong, .controls span { display: inline-flex; flex-wrap: wrap; gap: .75rem; }
+.controls strong { color: var(--gold); }
+.touch { display: none; }
+.game:fullscreen { width: 100%; overflow: auto; padding: 0 clamp(.5rem, 3vw, 2rem); background: var(--bg); }
+.game:fullscreen .playarea { width: fit-content; max-width: 100%; margin: 0 auto; }
+.game:fullscreen canvas { width: min(100vw, calc((100dvh - 7.5rem) * 1.6)); max-width: 100%; min-width: 0; object-fit: contain; }
+@media (pointer: coarse), (max-width: 680px) {
+  .touch { width: 100%; display: flex; justify-content: space-between; align-items: center; padding-block: .6rem; gap: .6rem; }
+  .touch button { touch-action: none; user-select: none; min-height: 2.75rem; min-width: 2.75rem; }
+  .touch button:active, .touch button.held { background: #386e62; border-color: var(--mint); color: var(--ink); }
+  .dpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .2rem; }
+  .dpad [data-dir="up"] { grid-column: 2; }
+  .dpad [data-dir="left"] { grid-column: 1; grid-row: 2; }
+  .dpad [data-dir="down"] { grid-column: 2; grid-row: 2; }
+  .dpad [data-dir="right"] { grid-column: 3; grid-row: 2; }
+  .controls p { display: none; }
+}
+@media (max-width: 620px) {
+  .game { width: calc(100% - 1rem); }
+  .topbar { min-height: 3.65rem; }
+  .topbar button { padding-inline: .5rem; min-height: 2.5rem; }
+  .brand { font-size: .87rem; }
+  .brand img { width: 1.55rem; height: 1.55rem; }
+  .playarea:has(.overlay:not([hidden])) { min-height: 22rem; }
+  .overlay { padding: 1.05rem; }
+  .overlay[data-mode="menu"], .overlay[data-mode="levels"] { background-position: 63% 50%; }
+  .overlay h1 { font-size: clamp(2.45rem, 12vw, 4.65rem); }
+  .overlay-note { font-size: .94rem; }
+  .hud { position: relative; inset: auto; padding: .3rem; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .2rem; }
+  .hud > div { padding: .3rem; }
+  .hud span, .hud label { font-size: .66rem; }
+  .hud strong { font-size: .85rem; }
+  .hud-chapter { display: none; }
+  .event { position: relative; inset: auto; width: auto; max-width: none; margin: .2rem .3rem .3rem; transform: none; font-size: .73rem; }
+  .event:empty { margin: 0; }
+}
+@media (max-width: 365px) {
+  .top-actions { gap: .22rem; }
+  .topbar button { font-size: .74rem; padding-inline: .34rem; }
+}
