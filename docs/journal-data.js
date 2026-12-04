@@ -21,6 +21,34 @@ const journal = [
     "trailer": "re7-go-tell-aunt-rhody.mp4"
   },
   {
+    "title": "The Last of Us Part I",
+    "status": "next",
+    "genre": "Történet • Akció",
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1888930/header.jpg",
+    "trailer": "the-last-of-us-part-i.mp4"
+  },
+  {
+    "title": "Uncharted 4: A Thief’s End",
+    "status": "next",
+    "genre": "Akció • Kaland",
+    "cover": "https://image.api.playstation.com/vulcan/img/rnd/202011/1018/SGqMZHd7WWmN4XIcLfYMxJsc.png",
+    "trailer": "uncharted-4.mp4"
+  },
+  {
+    "title": "Detroit: Become Human",
+    "status": "next",
+    "genre": "Interaktív történet • Sci-fi",
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222140/header.jpg",
+    "trailer": "detroit-become-human.mp4"
+  },
+  {
+    "title": "The Witcher 3: Wild Hunt",
+    "status": "next",
+    "genre": "Nyílt világ • RPG",
+    "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/4b5b1ba5061b8a992cc69ac58b4245434edb4296/header.jpg",
+    "trailer": "the-witcher-3.mp4"
+  },
+  {
     "title": "Assassin’s Creed Shadows",
     "status": "done",
     "genre": "Akció • Kaland",
