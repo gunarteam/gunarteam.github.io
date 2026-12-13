@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13251e">
+  <meta name="description" content="Gúnár: Viharjárat. Gyűjtsd össze a jelzőfényeket, repülj át a nádasokon, és érd el a világítótornyot.">
+  <title>Gúnár: Viharjárat</title>
+  <link rel="icon" type="image/jpeg" href="../assets/gunar-jelveny.jpg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="game.css">
+  <script src="engine.js" defer></script>
+  <script src="art.js" defer></script>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main class="game" id="game">
+    <header class="topbar">
+      <a class="brand" href="../index.html"><img src="../assets/gunar-jelveny.jpg" width="32" height="32" alt=""> Gamer Gúnár</a>
+      <div class="top-actions">
+        <button id="sound" type="button" aria-pressed="true">Hang</button>
+        <button id="fullscreen" type="button" hidden>Teljes kép</button>
+        <button id="pause" type="button" disabled>Szünet</button>
+      </div>
+    </header>
+    <div class="playarea" id="playarea">
+      <div class="hud" id="hud" hidden>
+        <div class="hud-chapter"><span>Pálya</span><strong id="stage-name"></strong></div>
+        <div><span>Jelzőfény</span><strong id="light-count" class="lights"></strong></div>
+        <div><span>Erőnlét</span><strong id="health-count" class="health"></strong></div>
+        <div class="hud-energy"><label for="energy">Széllökés</label><progress id="energy" max="100" value="100"></progress></div>
+        <div class="hud-time"><span>Idő</span><strong id="timer">0:00</strong></div>
+      </div>
+      <canvas id="world" width="1120" height="700" aria-label="Viharjárat játéktér">A Viharjárathoz Canvas-támogatás szükséges.</canvas>
+      <section class="overlay" id="overlay" data-mode="menu" aria-labelledby="overlay-title">
+        <div class="overlay-body">
+          <a class="overlay-home" href="../index.html">Gamer Gúnár</a>
+          <p class="overlay-kicker" id="overlay-kicker">Gúnár · Karácsonyi kiadás</p>
+          <h1 id="overlay-title">Viharjárat</h1>
+          <p class="overlay-note" id="overlay-note">A hóviharban kialudt a világítótorony. Gyűjtsd össze a jelzőfényeket, és vezesd haza a csapatot karácsonyra.</p>
+          <div class="overlay-buttons">
+            <button type="button" class="primary" id="primary">Indulás</button>
+            <button type="button" id="secondary">Pályák</button>
+            <button type="button" id="install" hidden>Telepítés</button>
+          </div>
+          <div class="levels" id="levels" hidden></div>
+          <div class="result" id="result" hidden></div>
+        </div>
+      </section>
+      <p class="event" id="event" role="status" aria-live="polite"></p>
+    </div>
+    <div class="controls" id="controls">
+      <p><strong>Irányítás</strong> <span>WASD vagy nyilak</span><span>Széllökés: Space</span><span>Szünet: Esc</span></p>
+      <p class="gamepad-copy">Kontroller: bal kar, A, Start</p>
+      <div class="touch" id="touch" hidden aria-label="Érintővezérlés">
+        <div class="dpad">
+          <button type="button" data-dir="up" aria-label="Fel">▲</button>
+          <button type="button" data-dir="left" aria-label="Balra">◀</button>
+          <button type="button" data-dir="down" aria-label="Le">▼</button>
+          <button type="button" data-dir="right" aria-label="Jobbra">▶</button>
+        </div>
+        <button type="button" id="touch-dash" class="primary">Széllökés</button>
+      </div>
+    </div>
+    <noscript>A játék futtatásához engedélyezni kell a JavaScriptet.</noscript>
+  </main>
+</body>
+</html>
