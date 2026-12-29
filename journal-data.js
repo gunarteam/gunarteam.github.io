@@ -1,9 +1,9 @@
 const journal = [
   {
     "title": "Grand Theft Auto VI",
-    "status": "done",
+    "status": "playing",
     "genre": "Nyílt világ • Akció",
-    "cover": "https://www.heypoorplayer.com/wp-content/uploads/2017/05/outlast2.png",
+    "cover": "assets/szerkesztett-6c3260cf-21fe-4263-a54a-d7f8ea36f7fb.jpg",
     "trailer": "gta-vi.mp4"
   },
   {
@@ -15,7 +15,7 @@ const journal = [
   },
   {
     "title": "Resident Evil 7: Biohazard",
-    "status": "playing",
+    "status": "done",
     "genre": "Túlélőhorror",
     "cover": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/418370/header.jpg",
     "trailer": "re7-go-tell-aunt-rhody.mp4"
@@ -29,7 +29,7 @@ const journal = [
   },
   {
     "title": "Uncharted 4: A Thief’s End",
-    "status": "next",
+    "status": "done",
     "genre": "Akció • Kaland",
     "cover": "https://cdn.wallpapersafari.com/80/36/qKSknO.jpg",
     "trailer": "uncharted-4.mp4"
